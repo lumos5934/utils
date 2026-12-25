@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -7,7 +8,6 @@ namespace LLib
 {
     public static class CoroutineUtils
     {
-        private class Runner : MonoBehaviour { }
         private static Runner _runner;
         private static Runner Instance
         {
@@ -22,6 +22,10 @@ namespace LLib
                 }
                 return _runner;
             }
+        }
+        
+        private class Runner : MonoBehaviour
+        {
         }
 
         public static Coroutine Start(IEnumerator routine)
@@ -77,7 +81,7 @@ namespace LLib
             yield return new WaitForEndOfFrame();
             action?.Invoke();
         }
-
+        
         private static IEnumerator DelayRoutine(float seconds, Action action)
         {
             yield return new WaitForSeconds(seconds);
